@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package apis.demo.v1;
+
+option go_package = "apps/pb/demo/v1";
+
+import "google/api/annotations.proto";
+import "google/protobuf/descriptor.proto";
+
+// 示例服务
+service DemoService {
+  // 示例接口
+  rpc SayHello(SayHelloReq) returns (SayHelloResp) {
+    option (google.api.http) = {
+      post : "/v1/demo/sayHello",
+      body : "*",
+    };
+  };
+
+  // 查询会员信息
+  rpc GetMemberInfo(GetMemberInfoReq) returns (GetMemberInfoResp) {
+    option (google.api.http) = {
+      get : "/v1/demo/getMemberInfo/{member_id}",
+    };
+  };
+}
+  
+message SayHelloReq{
+  // 昵称
+  string name = 1;
+}
+
+message SayHelloResp{
+  // 消息
+  string message = 1;
+}
+
+message GetMemberInfoReq{
+  // 会员ID
+  string member_id = 1;
+}
+
+message GetMemberInfoResp{
+  // 会员信息
+  string member_info = 1;
+}
